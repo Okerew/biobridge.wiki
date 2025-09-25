@@ -237,7 +237,7 @@ class MammographyAnalyzer:
 ---
 
 ### Breast Tissue Creation
-- **`create_breast_tissue_from_mammogram(self, image, analysis_results, tissue_name: str) -> BoneTissue`**
+- **`create_breast_tissue_from_mammogram(self, image, analysis_results, tissue_name: str) -> BreastTissue`**
   Creates a breast tissue representation from mammography analysis.
 
   - **Parameters**:
@@ -316,7 +316,7 @@ print(report)
 - **`sklearn.cluster.KMeans`**: For clustering-based segmentation.
 - **`matplotlib`**: For visualization.
 - **`biobridge.blocks.cell.Cell`**: For creating cell objects.
-- **`biobridge.definitions.tissues.bone.BoneTissue`**: For creating tissue objects.
+- **`biobridge.definitions.tissues.breast.BreastTissue`**: For creating tissue objects.
 
 ---
 
