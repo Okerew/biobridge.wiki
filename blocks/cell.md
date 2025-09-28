@@ -1,7 +1,7 @@
 # Cell Class
 
 ## Overview
-The `Cell` class simulates the structure and behavior of a biological cell, including its organelles, proteins, DNA, metabolism, division, and response to external signals. It supports both mitosis and meiosis, mutation, repair, visualization, and advanced cellular processes like autophagy, apoptosis, and environmental adaptation.
+The `Cell` class simulates the structure and behavior of a biological cell, including its organelles, proteins, DNA, metabolism, division, and response to external signals. It supports both mitosis and meiosis, mutation, repair, visualization, and advanced cellular processes like autophagy, apoptosis, and environmental adaptation. The class also includes detailed enzyme management and metabolic pathway analysis.
 
 ---
 
@@ -20,8 +20,6 @@ class Cell:
 ---
 
 ## Attributes
-
-
 | Attribute | Type | Description |
 |-----------|------|-------------|
 | `name` | `str` | Name of the cell. |
@@ -45,6 +43,8 @@ class Cell:
 | `repair_rate` | `float` | Repair rate of the cell. |
 | `division_count` | `int` | Number of times the cell has divided. |
 | `max_divisions` | `int` | Maximum number of divisions allowed. |
+| `enzymes` | `List[Enzyme]` | List of enzymes in the cell. |
+| `cellular_structures` | `Dict[str, CellularStructure]` | Dictionary of cellular structures by name. |
 
 ---
 
@@ -53,6 +53,38 @@ class Cell:
 ### Initialization
 - **`__init__(self, name: str, cell_type: Optional[str] = None, receptors: Optional[List[Protein]] = None, surface_proteins: Optional[List[Protein]] = None, dna: Optional['DNA'] = None, health: Optional[int] = None, age: Optional[int] = 0, metabolism_rate: Optional[float] = 1.0, ph: float = 7.0, osmolarity: float = 300.0, ion_concentrations: Optional[Dict[str, float]] = None, id: Optional[int] = None, chromosomes: Optional[List[Chromosome]] = None, structural_integrity: float = 100.0, mutation_count: Optional[int] = 0, growth_rate: Optional[float] = 1.0, repair_rate: Optional[float] = 1.0, max_divisions: Optional[int] = 50)`**
   Initializes a new `Cell` instance with the specified attributes.
+
+---
+
+### Enzyme Management
+- **`add_enzyme(self, enzyme: Enzyme) -> None`**
+  Adds an enzyme to the cell.
+- **`remove_enzyme(self, enzyme_name: str) -> None`**
+  Removes an enzyme from the cell by name.
+- **`enzyme_regulation(self, enzyme_name: str, regulation_type: str, factor: float = 1.5) -> str`**
+  Regulates the activity of a specific enzyme.
+- **`simulate_enzyme_kinetics(self, enzyme_name: str, substrate_concentrations: List[float]) -> Dict[str, List[float]]`**
+  Simulates enzyme kinetics for a given enzyme and substrate concentrations.
+- **`metabolic_pathway_analysis(self, pathway_name: str = "glycolysis") -> Dict[str, float]`**
+  Analyzes the metabolic pathway and returns net ATP, metabolites, and pathway flux.
+- **`initialize_basic_enzymes(self) -> None`**
+  Initializes a set of basic enzymes for the cell.
+
+---
+
+### Cellular Structure Management
+- **`add_cellular_structure(self, structure: CellularStructure) -> None`**
+  Adds a cellular structure to the cell.
+- **`get_structure(self, structure_name: str) -> Optional[CellularStructure]`**
+  Retrieves a cellular structure by name.
+- **`add_cell_wall(self, thickness: float = 0.2, composition: Dict[str, float] = None, quantity: int = 1) -> None`**
+  Adds a cell wall to the cell.
+- **`add_vacuole(self, volume: float = 80.0, quantity: int = 1) -> None`**
+  Adds a vacuole to the cell.
+- **`initialize_cellular_structures(self) -> None`**
+  Initializes basic cellular structures (membrane, cytoskeleton, nucleus).
+- **`structural_integrity_detailed(self) -> Dict[str, float]`**
+  Returns a detailed breakdown of the cell's structural integrity, including enzymatic function.
 
 ---
 
@@ -217,8 +249,13 @@ cell.add_mitochondrion(efficiency=1.2, health=95)
 # Add a receptor
 receptor = Protein(name="Receptor_1", sequence="ABCDEF")
 cell.add_receptor(receptor)
+# Initialize enzymes and structures
+cell.initialize_basic_enzymes()
+cell.initialize_cellular_structures()
 # Simulate metabolism
 cell.metabolize()
+# Analyze glycolysis
+print(cell.metabolic_pathway_analysis("glycolysis"))
 # Visualize the cell
 cell.visualize_cell()
 # Print cell description
