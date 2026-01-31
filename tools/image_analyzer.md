@@ -3,7 +3,7 @@
 ---
 
 ## Overview
-The `ImageAnalyzer` class provides a suite of tools for analyzing biological images, including cell and tissue analysis, protein structure analysis, and X-ray image analysis. It integrates with ImageJ for image processing and uses machine learning for protein classification.
+The `ImageAnalyzer` class provides a suite of tools for analyzing biological images, including cell and tissue analysis, protein structure analysis, X-ray image analysis, and **neuron morphology and connectivity analysis**. It integrates with ImageJ for image processing and uses machine learning for protein classification.
 
 ---
 
@@ -457,6 +457,112 @@ class ImageAnalyzer:
 
 ---
 
+### Neuron Morphology and Connectivity Analysis
+
+- **`analyze_neuron_morphology(self, image, nucleus_props: Dict, cell_props: Dict) -> Dict[str, float]`**
+  Analyzes the morphology of a neuron, including soma, processes, and branching.
+
+  - **Parameters**:
+    - `image`: ImageJ dataset to analyze.
+    - `nucleus_props`: Properties of the nucleus.
+    - `cell_props`: Properties of the cell body.
+
+  - **Returns**: Dictionary containing morphology metrics.
+
+- **`_detect_branch_points(self, skeleton)`**
+  Detects branch points in a skeletonized image.
+
+  - **Parameters**:
+    - `skeleton`: Skeletonized image.
+
+  - **Returns**: Binary image of branch points.
+
+- **`estimate_myelination(self, image, cell_props: Dict) -> Dict[str, float]`**
+  Estimates myelination properties of a neuron.
+
+  - **Parameters**:
+    - `image`: ImageJ dataset to analyze.
+    - `cell_props`: Properties of the cell body.
+
+  - **Returns**: Dictionary containing myelination metrics.
+
+- **`analyze_synaptic_markers(self, image, cell_props: Dict) -> Dict[str, any]`**
+  Analyzes synaptic markers in a neuron.
+
+  - **Parameters**:
+    - `image`: ImageJ dataset to analyze.
+    - `cell_props`: Properties of the cell body.
+
+  - **Returns**: Dictionary containing synaptic marker metrics.
+
+- **`classify_neuron_type(self, morphology_data: Dict, synapse_data: Dict, myelination_data: Dict) -> str`**
+  Classifies the neuron type based on morphology, synapse, and myelination data.
+
+  - **Parameters**:
+    - `morphology_data`: Morphology metrics.
+    - `synapse_data`: Synaptic marker metrics.
+    - `myelination_data`: Myelination metrics.
+
+  - **Returns**: Neuron type as a string.
+
+- **`estimate_neurotransmitter_type(self, image, cell_props: Dict) -> List[str]`**
+  Estimates the neurotransmitter type(s) of a neuron.
+
+  - **Parameters**:
+    - `image`: ImageJ dataset to analyze.
+    - `cell_props`: Properties of the cell body.
+
+  - **Returns**: List of neurotransmitter types.
+
+- **`analyze_mitochondrial_distribution_neuron(self, image, cell_props: Dict) -> Dict[str, float]`**
+  Analyzes mitochondrial distribution in a neuron.
+
+  - **Parameters**:
+    - `image`: ImageJ dataset to analyze.
+    - `cell_props`: Properties of the cell body.
+
+  - **Returns**: Dictionary containing mitochondrial distribution metrics.
+
+- **`create_neuron_object(self, index: int, cell_props: Dict, nucleus_props: Dict, image, dna: Optional[str] = None) -> Neuron`**
+  Creates a Neuron object based on measured properties.
+
+  - **Parameters**:
+    - `index`: Index of the neuron.
+    - `cell_props`: Properties of the cell body.
+    - `nucleus_props`: Properties of the nucleus.
+    - `image`: ImageJ dataset to analyze.
+    - `dna`: Optional DNA sequence.
+
+  - **Returns**: Neuron object.
+
+- **`create_neural_tissue_object(self, index: int, tissue_type: str, tissue_props: Dict, neurons: List[Neuron]) -> NeuralTissue`**
+  Creates a NeuralTissue object based on measured properties.
+
+  - **Parameters**:
+    - `index`: Index of the neural tissue.
+    - `tissue_type`: Type of the neural tissue.
+    - `tissue_props`: Properties of the neural tissue.
+    - `neurons`: List of Neuron objects within this tissue.
+
+  - **Returns**: NeuralTissue object.
+
+- **`analyze_neural_connectivity_patterns(self, neurons_props: List[Dict]) -> Dict[str, any]`**
+  Analyzes neural connectivity patterns among neurons.
+
+  - **Parameters**:
+    - `neurons_props`: List of neuron properties.
+
+  - **Returns**: Dictionary containing connectivity matrix and network metrics.
+
+- **`assess_neural_health_markers(self,neurons: List[Neuron]) -> Dict[str, float]`**
+    Assesses the health of neurons by calculating an overall health index.
+
+    -**Parameters**:
+        - `neurons`: List of neurons
+
+    - **Returns**  Dictionary containing health metrics.
+---
+
 ### Cleanup
 - **`close(self)`**
   Closes the ImageJ instance.
@@ -532,6 +638,8 @@ analyzer.close()
 - **`biobridge.blocks.cell.Cell`**: For creating cell objects.
 - **`biobridge.blocks.tissue.Tissue`**: For creating tissue objects.
 - **`biobridge.blocks.protein.Protein`**: For creating protein objects.
+- **`biobridge.blocks.neuron.Neuron`**: For creating neuron objects.
+- **`biobridge.blocks.neural_tissue.NeuralTissue`**: For creating neural tissue objects.
 - **`biobridge.tools.xray_analyzer.XrayAnalyzer`**: For X-ray image analysis.
 
 ---
@@ -543,7 +651,7 @@ analyzer.close()
 ---
 
 ## Notes
-- The `ImageAnalyzer` class is designed for advanced biological image analysis.
-- It supports a wide range of analyses, including cell and tissue analysis, protein structure analysis, and X-ray image analysis.
+- The `ImageAnalyzer` class is designed for advanced biological image analysis, including neuron morphology and connectivity.
+- It supports a wide range of analyses, including cell and tissue analysis, protein structure analysis, X-ray image analysis, and neural network analysis.
 - The class integrates with ImageJ for image processing and uses machine learning for protein classification.
 - Visualization methods provide graphical representations of analysis results.
